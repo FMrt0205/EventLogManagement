@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETO Eventlog - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="lang-box">
+            <button class="lang-btn" type="button" onclick="window.location.href='index.html'">HU</button>
+        </div>
+
+        <div class="logo-outer">
+        </div>
+
+        <h1>Login</h1>
+        
+     <form id="loginForm"> 
+            <div class="input-container">
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <input type="email" id="email" placeholder="Email" required>
+            </div>
+            
+            <div class="input-container">
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+
+            <p id="loginError" class="login-error-msg" hidden></p>
+            
+            <div class="form-row">
+                <label class="check-label" id="remember-text">
+                </label>
+                <a href="pages/forgot-password-en.html" class="forgot-pwd">Forgot your password?</a>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Login
+            </button>
+        </form>
+        <script src="js/script-en.js"></script>
+    </div>
+
+</body>
+</html>

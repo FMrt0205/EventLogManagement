@@ -1,0 +1,12 @@
+﻿.env
+.env.*
+!.env.example
+*.tar
+*.zip
+*.bak
+*.sql
+*.dump
+.vs/
+bin/
+obj/
+node_modules/

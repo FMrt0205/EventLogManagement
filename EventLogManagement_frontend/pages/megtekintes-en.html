@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Log</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="../js/pdf-font.js" defer></script>
+    <script src="../js/megtekintes-en.js" defer></script>
+    <style>
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+        .info-block { background: #f9f9f9; padding: 20px; border-radius: 20px; border: 1px solid #eee; }
+        .info-block h3 { margin-top: 0; color: var(--eto-zold); border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .detail-list { background: #fff; padding: 25px; border-radius: 20px; border: 1px solid #eee; margin-bottom: 30px; }
+        .detail-row { padding: 8px 0; border-bottom: 1px dotted #ddd; }
+        .detail-row:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+    <main class="main-content" style="margin-left: 0; padding: 40px;"> <div class="content-page">
+            <h1 id="viewTitle">Event Log Details</h1>
+            
+            <div class="info-grid">
+                <div class="info-block">
+                    <h3>Match Details</h3>
+                    <p><strong>Competition:</strong> <span id="viewVerseny"></span></p>
+                    <p><strong>Home:</strong> <span id="viewHazai"></span></p>
+                    <p><strong>Away:</strong> <span id="viewVendeg"></span></p>
+                </div>
+                <div class="info-block">
+                    <h3>Other Details</h3>
+                    <p><strong>Date:</strong> <span id="viewDatum"></span></p>
+                    <p><strong>Final Result:</strong> <span id="viewEredmeny"></span></p>
+                </div>
+            </div>
+
+            <div class="detail-list" id="detailList">
+                <div class="detail-row"><strong>Match time:</strong> <span id="viewDatumTeljes"></span></div>
+                <div class="detail-row"><strong>Security officer:</strong> <span id="viewBiztonsagi"></span></div>
+                <div class="detail-row"><strong>Organizer:</strong> <span id="viewRendezo"></span></div>
+                <div class="detail-row"><strong>Main organizer:</strong> <span id="viewForendezo"></span></div>
+                <div class="detail-row"><strong>Event log keeper:</strong> <span id="viewNaploVezeto"></span></div>
+                <div class="detail-row"><strong>Health coverage:</strong> <span id="viewEgeszsegugy"></span></div>
+                <div class="detail-row"><strong>Disaster management:</strong> <span id="viewKatasztrofavedelem"></span></div>
+            </div>
+
+            <table class="eto-table">
+                <thead>
+                    <tr>
+                        <th>No.</th><th>Time</th><th>Reported By</th><th>Event</th><th>Action</th><th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="viewTableBody"></tbody>
+            </table>
+
+            <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 20px;">
+                <button id="vissza-btn" class="btn-primary" style="background:#666;">Back</button>
+                <button id="pdf-btn" class="btn-primary">Save PDF</button>
+                <div id="adminActionContainer"></div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

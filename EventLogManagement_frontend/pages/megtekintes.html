@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Napló Megtekintése</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="../js/pdf-font.js" defer></script>
+    <script src="../js/pdf-export.js" defer></script>
+    <script src="../js/megtekintes.js" defer></script>
+    <style>
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+        .info-block { background: #f9f9f9; padding: 20px; border-radius: 20px; border: 1px solid #eee; }
+        .info-block h3 { margin-top: 0; color: var(--eto-zold); border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .detail-list { background: #fff; padding: 25px; border-radius: 20px; border: 1px solid #eee; margin-bottom: 30px; }
+        .detail-row { padding: 8px 0; border-bottom: 1px dotted #ddd; }
+        .detail-row:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+    <main class="main-content" style="margin-left: 0; padding: 40px;"> <div class="content-page">
+            <h1 id="viewTitle">Eseménynapló részletei</h1>
+            
+            <div class="info-grid">
+                <div class="info-block">
+                    <h3>Mérkőzés adatai</h3>
+                    <p><strong>Verseny:</strong> <span id="viewVerseny"></span></p>
+                    <p><strong>Hazai:</strong> <span id="viewHazai"></span></p>
+                    <p><strong>Vendég:</strong> <span id="viewVendeg"></span></p>
+                </div>
+                <div class="info-block">
+                    <h3>Egyéb adatok</h3>
+                    <p><strong>Dátum:</strong> <span id="viewDatum"></span></p>
+                    <p><strong>Végeredmény:</strong> <span id="viewEredmeny"></span></p>
+                </div>
+            </div>
+
+            <div class="detail-list" id="detailList">
+                <div class="detail-row"><strong>Mérkőzés ideje:</strong> <span id="viewDatumTeljes"></span></div>
+                <div class="detail-row"><strong>Biztonsági felelős:</strong> <span id="viewBiztonsagi"></span></div>
+                <div class="detail-row"><strong>Rendező:</strong> <span id="viewRendezo"></span></div>
+                <div class="detail-row"><strong>Főrendező:</strong> <span id="viewForendezo"></span></div>
+                <div class="detail-row"><strong>Eseménynapló vezető:</strong> <span id="viewNaploVezeto"></span></div>
+                <div class="detail-row"><strong>Telefonszám:</strong> <span id="viewTelefon"></span></div>
+                <div class="detail-row"><strong>Egészségügyi biztosítás:</strong> <span id="viewEgeszsegugy"></span></div>
+                <div class="detail-row"><strong>Katasztrófavédelem:</strong> <span id="viewKatasztrofavedelem"></span></div>
+            </div>
+
+            <table class="eto-table">
+                <thead>
+                    <tr>
+                        <th>Ssz.</th><th>Idő</th><th>Jelenti</th><th>Esemény</th><th>Intézkedés</th><th>Eredmény</th>
+                    </tr>
+                </thead>
+                <tbody id="viewTableBody"></tbody>
+            </table>
+
+            <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 20px;">
+                <button id="vissza-btn" class="btn-primary" style="background:#666;">Vissza</button>
+                <button id="pdf-btn" class="btn-primary">PDF Mentése</button>
+                <div id="adminActionContainer"></div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
