@@ -1,9 +1,9 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Mail;
 
 namespace EventLogManagement.Services
 {
-    public class EmailService
+    public class EmailService : IEmailService
     {
         private readonly IConfiguration _config;
 
@@ -26,7 +26,7 @@ namespace EventLogManagement.Services
                 EnableSsl = true
             };
 
-            var mailMessage = new MailMessage(fromEmail, toEmail, subject, body);
+            using var mailMessage = new MailMessage(fromEmail, toEmail, subject, body);
             await client.SendMailAsync(mailMessage);
         }
     }

@@ -48,7 +48,7 @@ function renderNaploAdatok(adat) {
 
   const pdfBtn = document.getElementById("pdf-btn");
   if (pdfBtn) {
-    if (adat.statusId === 2) {
+    if (adat.statusid === 2) {
       pdfBtn.style.display = "none";
     } else {
       pdfBtn.style.display = "block";

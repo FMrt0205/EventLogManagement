@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
@@ -14,9 +14,9 @@ public partial class Event
     public TimeOnly? EventTime { get; set; }
 
     public DateTime? EventTimestamp { get; set; }
-    
+
     public string? ReportedBy { get; set; }
-    
+
     public string? ActionBy { get; set; }        
     public string? ResultBy { get; set; }
 

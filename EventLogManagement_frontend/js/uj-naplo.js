@@ -108,6 +108,10 @@ function setupTabKattintas(editId, datumEllenorzesKikapcsolva) {
     e.preventDefault();
 
     var adatok = getFormAdatok();
+    for (const id of ["bizt_tel", "naplo_tel", "telefon"]) {
+      if (!document.getElementById(id).reportValidity()) return;
+    }
+
     var currentEditId = editId || localStorage.getItem("szerkesztes_id");
     if (currentEditId) adatok._editId = currentEditId;
 

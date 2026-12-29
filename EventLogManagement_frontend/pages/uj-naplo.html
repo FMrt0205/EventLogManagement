@@ -7,7 +7,6 @@
     <script src="../js/sidebar-admin.js" defer></script>
     <script src="../js/ui-helpers.js" defer></script>
     <script src="../js/uj-naplo.js" defer></script>
-    <script src="../js/match-suggestions.js" defer></script>
     
 </head>
 <body>
@@ -73,7 +72,7 @@
                     <label>Biztonsági felelős megnevezése és elérhetősége:</label>
                     <div class="dual-input">
                         <input type="text" id="bizt_nev" placeholder="Biztonsági felelős megnevezése">
-                        <input type="text" id="bizt_tel" placeholder="+36 | 00 000 0000">
+                        <input type="tel" id="bizt_tel" pattern="[0-9]{11}" placeholder="06201234567" title="Pontosan 11 számjegy, pl. 06201234567">
                     </div>
                 </div>
 
@@ -91,7 +90,7 @@
                     <label>Eseménynaplót vezető megnevezése és elérhetősége:</label>
                     <div class="dual-input">
                         <input type="text" id="naplo_nev" placeholder="Eseménynaplót vezető megnevezése">
-                        <input type="text" id="naplo_tel" placeholder="+36 | 00 000 0000">
+                        <input type="tel" id="naplo_tel" pattern="[0-9]{11}" placeholder="06201234567" title="Pontosan 11 számjegy, pl. 06201234567">
                     </div>
                 </div>
 

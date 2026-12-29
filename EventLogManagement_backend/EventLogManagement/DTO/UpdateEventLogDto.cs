@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace EventLogManagement.DTO
 {
@@ -18,13 +18,13 @@ namespace EventLogManagement.DTO
         public string? ChiefOrganizer { get; set; }
         public string? EventLogOfficerName { get; set; }
         public string? EventLogOfficerContact { get; set; }
+        public string? MedicalOrganization { get; set; }
         public string? MedicalResponsible { get; set; }
+        public string? DisasterSafetyOrganization { get; set; }
         public string? DisasterSafetyResponsible { get; set; }
         public string? PhoneNumber { get; set; }
         public string? FinalResult { get; set; }
         public List<UpdateEventDto> EventRows { get; set; } = new List<UpdateEventDto>();
-
-
 
     }
 }

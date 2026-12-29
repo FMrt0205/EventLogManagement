@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace EventLogManagement.Models;
@@ -27,7 +27,11 @@ public partial class EventLog
 
     public string? EventLogOfficerContact { get; set; }
 
+    public string? MedicalOrganization { get; set; }
+
     public string? MedicalResponsible { get; set; }
+
+    public string? DisasterSafetyOrganization { get; set; }
 
     public string? DisasterSafetyResponsible { get; set; }
 

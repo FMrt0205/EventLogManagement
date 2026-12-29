@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
@@ -73,6 +73,9 @@ public partial class NeondbContext : DbContext
             entity.Property(e => e.CompetitionName)
                 .HasMaxLength(255)
                 .HasColumnName("competition_name");
+            entity.Property(e => e.DisasterSafetyOrganization)
+                .HasMaxLength(255)
+                .HasColumnName("disaster_safety_organization");
             entity.Property(e => e.DisasterSafetyResponsible)
                 .HasMaxLength(255)
                 .HasColumnName("disaster_safety_responsible");
@@ -89,6 +92,9 @@ public partial class NeondbContext : DbContext
             entity.Property(e => e.MatchTime)
                 .HasColumnType("timestamp without time zone")
                 .HasColumnName("match_time");
+            entity.Property(e => e.MedicalOrganization)
+                .HasMaxLength(255)
+                .HasColumnName("medical_organization");
             entity.Property(e => e.MedicalResponsible)
                 .HasMaxLength(255)
                 .HasColumnName("medical_responsible");

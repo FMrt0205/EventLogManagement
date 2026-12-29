@@ -1,52 +1,74 @@
-﻿using EventLogManagement.Models;
+using EventLogManagement.Enum;
+using EventLogManagement.Models;
 namespace EventLogManagement.Services
 {
-    public class EventLogStatusService
+    public class EventLogStatusService : IEventLogStatusService, IEventLogPermissions
     {
-        private readonly EventLogValidatorService _validator;
+        private readonly IEventLogValidatorService _validator;
+        private readonly TimeProvider _time;
 
-        public EventLogStatusService(EventLogValidatorService validator)
+        public EventLogStatusService(IEventLogValidatorService validator, TimeProvider time)
         {
             _validator = validator;
+            _time = time;
         }
 
-        public int GetStatus(DateTime matchtime)
+        public EventStatus GetStatus(DateTime matchtime)
         {
-            var now = DateTime.Now;
+            var now = _time.GetLocalNow().DateTime;
             var start = matchtime.AddHours(-2);
             var end = matchtime.AddHours(2);
 
-            if (now >= start && now <= end) return 2;
-            if (now > end) return 3;
-            return 1;
+            if (now >= start && now <= end) return EventStatus.Active;
+            if (now > end) return EventStatus.Archived;
+            return EventStatus.Upcoming;
         }
 
-        public int GetTargetStatus(EventLog log, int? currentStatusid)
+        public EventStatus GetTargetStatus(EventLog log, int? currentStatusid)
         {
-            if (currentStatusid == 4)
-                return _validator.IsLogValidForArchive(log) ? 3 : 4;
+            if ((EventStatus?)currentStatusid == EventStatus.PendingArchive)
+                return ArchivedOrPending(log);
 
             var timeStatus = GetStatus(log.MatchTime);
-            if (timeStatus == 3)
-                return _validator.IsLogValidForArchive(log) ? 3 : 4;
+            if (timeStatus == EventStatus.Archived)
+                return ArchivedOrPending(log);
 
             return timeStatus;
         }
 
         public bool CanEditData(EventLog eventlog)
         {
-            return eventlog.Statusid == 1 ||
-                   eventlog.Statusid == 2 ||
-                   eventlog.Statusid == 4;
+            var status = (EventStatus?)eventlog.Statusid;
+            return status == EventStatus.Upcoming ||
+                   status == EventStatus.Active ||
+                   status == EventStatus.PendingArchive;
         }
 
         public bool CanAddEvents(EventLog eventlog)
         {
-            return eventlog.Statusid == 2 || eventlog.Statusid == 4;
+            var status = (EventStatus?)eventlog.Statusid;
+            return status == EventStatus.Active || status == EventStatus.PendingArchive;
         }
+
         public bool CanRemoveEventlog(EventLog eventlog)
         {
-            return eventlog.Statusid != 3;
+            return (EventStatus?)eventlog.Statusid != EventStatus.Archived;
+        }
+
+        public bool CanArchive(EventLog eventlog)
+        {
+            var status = (EventStatus?)eventlog.Statusid;
+            return status == EventStatus.Active || status == EventStatus.PendingArchive;
+        }
+
+        private EventStatus ArchivedOrPending(EventLog log)
+        {
+            return _validator.IsLogValidForArchive(log) ? EventStatus.Archived : EventStatus.PendingArchive;
+        }
+        public bool CanView(EventLog eventlog, int userId, bool isAdmin)
+        {
+            if (eventlog.Userid == userId) return true;
+            return isAdmin && (EventStatus?)eventlog.Statusid == EventStatus.Archived;
         }
     }
 }

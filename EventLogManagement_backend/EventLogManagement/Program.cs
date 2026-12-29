@@ -1,17 +1,24 @@
-using EventLogManagement.Services;
 using EventLogManagement.BackgroundServices;
 using EventLogManagement.DataValidator;
 using EventLogManagement.Models;
+using EventLogManagement.Services;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using EventLogManagement.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddScoped<EventLogValidatorService>();
-builder.Services.AddScoped<EventLogStatusService>();
+builder.Services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
+builder.Services.AddScoped<ITokenService, JwtTokenService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IEventLogRepository, EventLogRepository>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<IEventLogValidatorService, EventLogValidatorService>();
+builder.Services.AddScoped<IEventLogStatusService, EventLogStatusService>();
+builder.Services.AddScoped<IEventLogPermissions, EventLogStatusService>();
 builder.Services.AddDbContext<NeondbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -21,9 +28,15 @@ builder.Services.AddScoped<CreateUserValidator>();
 builder.Services.AddScoped<ResetPasswordValidator>();
 builder.Services.AddScoped<ForgotPasswordValidator>();
 builder.Services.AddScoped<UpdateUserValidator>();
-builder.Services.AddScoped<EmailService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 builder.Services.AddScoped<EventValidator>();
 builder.Services.AddScoped<EventPutValidator>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IEventLogStatusUpdater, EventLogStatusUpdater>();
+builder.Services.AddScoped<IEventLogService, EventLogService>();
+builder.Services.AddScoped<IEventRepository, EventRepository>();
+builder.Services.AddScoped<IEventService, EventService>();
 
 builder.Services.AddHostedService<StatusBackground>();
 builder.Logging.ClearProviders();
@@ -64,14 +77,9 @@ builder.Services.AddCors(options =>
     });
 });
 
-
 var app = builder.Build();
 
-
-
 app.UseCors("AllowFrontend");
-
-
 
 app.UseAuthentication();
 app.UseAuthorization();

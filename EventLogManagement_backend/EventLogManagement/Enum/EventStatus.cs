@@ -1,9 +1,10 @@
-﻿namespace EventLogManagement.Enum
+namespace EventLogManagement.Enum
 {
     public enum EventStatus
     {
-        upcoming,
-        active,
-        archived
+        Upcoming = 1,
+        Active = 2,
+        Archived = 3,
+        PendingArchive = 4
     }
 }

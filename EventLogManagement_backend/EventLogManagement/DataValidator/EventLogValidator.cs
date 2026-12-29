@@ -1,8 +1,6 @@
-﻿using EventLogManagement.Models;
+using EventLogManagement.Models;
 using FluentValidation;
 using EventLogManagement.DTO;
-
-
 
 namespace EventLogManagement.DataValidator
 {
@@ -20,11 +18,11 @@ namespace EventLogManagement.DataValidator
                 .Matches(@"^\d+$").WithMessage("A biztonsági tiszt kontaktja csak numerikus karaktert tartalmazhat.");
             RuleFor(x => x.EventLogOfficerContact).Length(11,11).WithMessage("Az eseménynapló tiszt kontaktja maximum 11 karakter lehet.")
                 .Matches(@"^\d+$").WithMessage("Az eseménynapló tiszt kontaktja csak numerikus karaktert tartalmazhat.");
-            RuleFor(x => x.PhoneNumber).Length(11,11).WithMessage("A telefonszám maximum 11 karakter lehet.")
+            RuleFor(x => x.PhoneNumber).NotEmpty().WithMessage("A telefonszám megadása kötelező.")
+                .Length(11,11).WithMessage("A telefonszámnak pontosan 11 karakter hosszúnak kell lennie.")
                 .Matches(@"^\d+$").WithMessage("A telefonszám csak numerikus karaktert tartalmazhat.");
 
         }
-        
-        
+
     }
 }
